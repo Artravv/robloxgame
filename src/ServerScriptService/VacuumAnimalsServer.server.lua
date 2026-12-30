@@ -158,7 +158,12 @@ end
 Players.PlayerAdded:Connect(addPlayer)
 Players.PlayerRemoving:Connect(function(player)
 	save(player)
-	states[player], plots[player], locks = nil, nil, locks
+	for animal, lock in pairs(locks) do
+		if lock.player == player then locks[animal] = nil end
+	end
+	states[player] = nil
+	if plots[player] then plots[player]:Destroy() end
+	plots[player] = nil
 	slots[player] = nil
 end)
 for _, player in ipairs(Players:GetPlayers()) do task.spawn(addPlayer, player) end
