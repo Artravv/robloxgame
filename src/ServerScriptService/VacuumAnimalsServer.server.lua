@@ -102,7 +102,7 @@ local function save(player)
 end
 local function makePen(player, state)
 	local index = slots[player]
-	local x = -67 + ((index - 1) % 8) * 19
+	local x = 10 + (index - 1) * 23
 	local pen = Instance.new("Folder")
 	pen.Name = "Pen_" .. player.UserId
 	pen.Parent = workspace
@@ -126,7 +126,11 @@ local function makePen(player, state)
 end
 local function addPlayer(player)
 	if states[player] then return end
-	slots[player] = #Players:GetPlayers()
+	local taken = {}
+	for _, slot in pairs(slots) do taken[slot] = true end
+	local slot = 1
+	while taken[slot] do slot += 1 end
+	slots[player] = slot
 	local stats = Instance.new("Folder")
 	stats.Name, stats.Parent = "leaderstats", player
 	local coins = Instance.new("IntValue")
