@@ -74,7 +74,13 @@ local function targetUnderPointer()
 	local camera = workspace.CurrentCamera
 	if not camera then return nil end
 	local point = UserInputService:GetMouseLocation()
-	local ray = camera:ViewportPointToRay(point.X, point.Y)
+	local ray
+	if UserInputService.TouchEnabled then
+		local size = camera.ViewportSize
+		ray = camera:ViewportPointToRay(size.X * 0.5, size.Y * 0.42)
+	else
+		ray = camera:ViewportPointToRay(point.X, point.Y)
+	end
 	local result = workspace:Raycast(ray.Origin, ray.Direction * 120)
 	local part = result and result.Instance
 	local model = part and part:FindFirstAncestorOfClass("Model")
